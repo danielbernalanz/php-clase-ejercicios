@@ -1,0 +1,4 @@
+/.idea/
+/app/composer/composer.phar
+/app/composer/vendor/
+/app/vendor

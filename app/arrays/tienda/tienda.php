@@ -1,5 +1,5 @@
 <?php
-require("funciones.php");
+require('funciones.php');
 
 $productos = [
         'lechuga' => ['unidades' => 200, 'precio' => 0.90],
@@ -8,16 +8,62 @@ $productos = [
         'fresas' => ['unidades' => 4800, 'precio' => 4.50],
         'manzanas' => ['unidades' => 2500, 'precio' => 2.10],
 ];
-$opcion = $_POST['enviar'] ?? NULL;
-switch ($opcion) {
-    case 'Comprar':
-        $invoce = get_invoce($productos);
-        $report = get_report($productos);
-        break;
-    default:
-        $form;
+
+$error = '';
+$compra = [];
+$cantidadesForm = [];
+
+if (($_POST['enviar'] ?? '') === 'Comprar') {
+    $cantidades = $_POST['cantidades'] ?? [];
+    $cantidades = is_array($cantidades) ? $cantidades : [];
+
+    foreach ($productos as $nombre => $detalles) {
+        $valor = $cantidades[$nombre] ?? 0;
+
+        if (!is_scalar($valor)) {
+            $error = 'Cantidad no válida para ' . $nombre . '.';
+            break;
+        }
+
+        $cantidadesForm[$nombre] = $valor;
+        $valor = $valor === '' ? 0 : $valor;
+
+        $cantidad = filter_var($valor, FILTER_VALIDATE_INT, [
+            'options' => ['min_range' => 0],
+        ]);
+
+        if ($cantidad === false) {
+            $error = 'Cantidad no válida para ' . $nombre . '.';
+            break;
+        }
+
+        if ($cantidad === 0) {
+            continue;
+        }
+
+        if ($cantidad > $detalles['unidades']) {
+            $error = 'No hay suficientes unidades de ' . $nombre . '.';
+            break;
+        }
+
+        $compra[$nombre] = [
+            'precio' => $detalles['precio'],
+            'unidades' => $cantidad,
+        ];
+    }
+
+    if ($error === '' && $compra === []) {
+        $error = 'Selecciona al menos un producto.';
+    }
+
+    if ($error !== '') {
+        $compra = [];
+    } else {
+        foreach ($compra as $nombre => $detalles) {
+            $productos[$nombre]['unidades'] -= $detalles['unidades'];
+        }
+    }
 }
-$form = get_invoce($productos)
 ?>
 
 <!DOCTYPE html>
@@ -26,7 +72,6 @@ $form = get_invoce($productos)
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Tienda de productos</title>
-
     <style>
         .tienda {
             max-width: 550px;
@@ -54,14 +99,37 @@ $form = get_invoce($productos)
             font-weight: bold;
         }
 
-        .tienda input,
-        .tienda select {
+        .tienda input, .tienda select {
             padding: 10px;
             border: 1px solid #86efac;
             border-radius: 6px;
             font-size: 1rem;
             background: white;
             color: #222;
+        }
+
+        .producto {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #dcfce7;
+        }
+
+        .producto-info {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .producto-info span {
+            color: #166534;
+            font-size: 0.9rem;
+        }
+
+        .producto input {
+            width: 100px;
         }
 
         .tienda button {
@@ -79,54 +147,69 @@ $form = get_invoce($productos)
         }
 
         .factura {
-            margin-top: 20px;
+            max-width: 550px;
+            margin: 20px auto;
             padding: 15px;
             background: white;
             border: 1px solid #bbf7d0;
             border-radius: 8px;
             color: #222;
+            font-family: Verdana, sans-serif;
         }
 
         .error {
             color: #b91c1c;
-            font-weight: bold;
+            border-color: #fca5a5;
+            background: #fef2f2;
         }
 
         .exito {
             color: #15803d;
-            font-weight: bold;
+            border-color: #bbf7d0;
+            background: #f0fdf4;
         }
     </style>
 </head>
 <body>
-<?php if (isset($form)): ?>
+
+<?php if ($compra): ?>
+
+    <div class="factura exito">
+        <h2>Factura</h2>
+        <?php get_invoice($compra); ?>
+    </div>
+
+    <div class="factura">
+        <h2>Stock restante</h2>
+        <?php get_report($productos); ?>
+    </div>
+
+    <p style="text-align: center;">
+        <a href="tienda.php">Volver a la tienda</a>
+    </p>
+
+<?php else: ?>
+
+    <?php if ($error !== ''): ?>
+        <div class="factura error">
+            <?= htmlspecialchars($error) ?>
+        </div>
+    <?php endif ?>
+
     <div class="tienda">
         <h2>Tienda de productos</h2>
-
         <form action="tienda.php" method="post">
-            <label for="producto">Selecciona un producto:</label>
 
-            <select name="producto" id="producto">
-                <option value="lechuga">Lechuga - 0,90 €</option>
-                <option value="tomates">Tomates - 2,15 €</option>
-                <option value="cebollas">Cebollas - 0,49 €</option>
-                <option value="fresas">Fresas - 4,50 €</option>
-                <option value="manzanas">Manzanas - 2,10 €</option>
-            </select>
+            <p>Indica cuántas unidades quieres de cada producto:</p>
 
-            <label for="cantidad">Cantidad:</label>
-            <input type="number" id="cantidad" name="cantidad"
-                   min="1" placeholder="Introduce la cantidad">
+            <?php get_form($productos, $cantidadesForm); ?>
 
-            <button type="submit">Comprar</button>
+            <button type="submit" name="enviar" value="Comprar">Comprar</button>
         </form>
     </div>
-<?php else : ?>
-    <?php
-        echo get_invoce($productos);
-        echo get_report($productos)
-    ?>
 
 <?php endif ?>
+
+
 </body>
 </html>

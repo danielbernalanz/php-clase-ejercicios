@@ -39,7 +39,7 @@ var_dump($msg);
     <title>Document</title>
 </head>
 <body>
-<form method="POST" action="index.php">
+<form method="POST" action="index2.php">
     <input type="submit" value="Enviar" name="enviar">
     <input type="submit" value="Primero" name="enviar">
     <input type="submit" value="Imprimir" name="enviar">

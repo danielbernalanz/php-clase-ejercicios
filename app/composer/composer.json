@@ -1,0 +1,21 @@
+{
+  "name": "clase/ejemplo-composer",
+  "description": "Proyecto de ejemplo para aprender Composer",
+  "type": "project",
+  "license": "MIT",
+  "authors": [
+    {
+      "name": "Profesor"
+    }
+  ],
+  "autoload": {
+    "psr-4": {
+      "Utilidades\\": "class/"
+    }
+  },
+  "require": {
+    "php": "^8.3",
+    "stichoza/google-translate-php": "^5.0"
+  },
+  "require-dev": {}
+}

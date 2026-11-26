@@ -1,0 +1,15 @@
+{
+  "name": "vendor_name/contactos",
+  "description": "description",
+  "minimum-stability": "stable",
+  "license": "proprietary",
+  "authors": [
+    {
+      "name": "alumno",
+      "email": "email@example.com"
+    }
+  ],
+  "require": {
+    "stichoza/google-translate-php": "^5.1"
+  }
+}

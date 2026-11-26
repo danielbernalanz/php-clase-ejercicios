@@ -15,6 +15,23 @@
       <phpcs_by_interpreter asDefaultInterpreter="true" interpreter_id="48209ddb-ab2e-44a6-b75c-2a561da32e54" timeout="30000" />
     </phpcs_settings>
   </component>
+  <component name="PhpIncludePathManager">
+    <include_path>
+      <path value="$PROJECT_DIR$/app/composer/vendor/composer" />
+      <path value="$PROJECT_DIR$/app/composer/vendor/symfony/deprecation-contracts" />
+      <path value="$PROJECT_DIR$/app/composer/vendor/symfony/polyfill-mbstring" />
+      <path value="$PROJECT_DIR$/app/composer/vendor/symfony/polyfill-php80" />
+      <path value="$PROJECT_DIR$/app/composer/vendor/ralouphie/getallheaders" />
+      <path value="$PROJECT_DIR$/app/composer/vendor/stichoza/google-translate-php" />
+      <path value="$PROJECT_DIR$/app/composer/vendor/guzzlehttp/guzzle" />
+      <path value="$PROJECT_DIR$/app/composer/vendor/guzzlehttp/psr7" />
+      <path value="$PROJECT_DIR$/app/composer/vendor/guzzlehttp/promises" />
+      <path value="$PROJECT_DIR$/app/composer/vendor/psr/http-factory" />
+      <path value="$PROJECT_DIR$/app/composer/vendor/psr/http-client" />
+      <path value="$PROJECT_DIR$/app/composer/vendor/psr/http-message" />
+    </include_path>
+  </component>
+  <component name="PhpProjectSharedConfiguration" php_language_level="8.5" />
   <component name="PhpStan">
     <PhpStan_settings>
       <phpstan_by_interpreter asDefaultInterpreter="true" interpreter_id="48209ddb-ab2e-44a6-b75c-2a561da32e54" timeout="60000" />
